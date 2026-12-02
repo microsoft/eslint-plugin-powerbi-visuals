@@ -22,7 +22,7 @@ jobs:
       run: gh release edit $TAG_NAME --draft=true
       env:
         TAG_NAME: ${{ github.event.release.tag_name }}
-    - run: zip -r release.zip . -x '.*' 'node_modules/*'
+    - run: zip -r release.zip . -x '.*' 'node_modules/*' 'package-lock.json'
     - name: Upload production artifacts
       run: |
         gh release upload $TAG_NAME "release.zip#release"
